@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Love ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+color:white;
+overflow:hidden;
+}
+
+.page{
+display:none;
+padding:40px;
+}
+
+.active{
+display:block;
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:20px;
+background:white;
+color:#ff4b6e;
+margin:10px;
+cursor:pointer;
+}
+
+img{
+width:200px;
+border-radius:20px;
+margin:15px;
+}
+
+.cartoon{
+font-size:60px;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+0%{transform:translateY(0);}
+50%{transform:translateY(-20px);}
+100%{transform:translateY(0);}
+}
+
+.heart{
+position:absolute;
+color:red;
+font-size:24px;
+animation:float 5s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-700px);opacity:0;}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+
+<div class="page active" id="page1">
+
+<h1>Hey Beautiful ❤️</h1>
+
+<div class="cartoon">🥰</div>
+
+<p>
+Hi!  
+Before you continue…  
+I have something special for you 💌
+</p>
+
+<button onclick="nextPage(2)">Open Surprise</button>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div class="page" id="page2">
+
+<h2>Romantic Page 💕</h2>
+
+<p>
+"I was smiling today…  
+then I realised I was thinking about you."
+</p>
+
+<p>
+"You are my favourite notification ❤️"
+</p>
+
+<img src="https://i.imgur.com/2DhmtJ4.png">
+
+<br>
+
+<button onclick="createHeart()">Touch Heart ❤️</button>
+<button onclick="nextPage(3)">Next</button>
+
+</div>
+
+<!-- PAGE 3 -->
+
+<div class="page" id="page3">
+
+<h2>Funny Page 😂</h2>
+
+<div class="cartoon">😜</div>
+
+<p>
+If loving you is a crime...  
+I'm ready for lifetime jail.
+</p>
+
+<p>
+Even AI can't calculate how much I love you 🤖❤️
+</p>
+
+<img src="https://i.imgur.com/5M0RZ5K.png">
+
+<br>
+
+<button onclick="nextPage(4)">Play Love Game 🎮</button>
+
+</div>
+
+<!-- PAGE 4 GAME -->
+
+<div class="page" id="page4">
+
+<h2>Love Game 🎮</h2>
+
+<p id="gameText">
+Question 1:  
+Who is the most handsome boy? 😎
+</p>
+
+<button onclick="right()">You</button>
+<button onclick="wrong()">Someone Else</button>
+
+</div>
+
+<!-- FINAL PAGE -->
+
+<div class="page" id="page5">
+
+<h1>Final Surprise 💖</h1>
+
+<div class="cartoon">❤️</div>
+
+<p>
+No matter how much we fight...  
+No matter how much we joke...  
+You are always special to me.
+</p>
+
+<p>
+Thank you for being in my life 💕
+</p>
+
+<button onclick="createHeart()">Touch for Love ❤️</button>
+
+</div>
+
+<script>
+
+function nextPage(page){
+
+var pages=document.getElementsByClassName("page");
+
+for(var i=0;i<pages.length;i++){
+pages[i].classList.remove("active");
+}
+
+document.getElementById("page"+page).classList.add("active");
+
+}
+
+function createHeart(){
+
+var heart=document.createElement("div");
+
+heart.className="heart";
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*window.innerWidth+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(function(){
+heart.remove();
+},5000);
+
+}
+
+var q=1;
+
+function right(){
+
+if(q==1){
+document.getElementById("gameText").innerHTML=
+"Question 2:<br>Who do you love the most? ❤️";
+
+q=2;
+
+}else if(q==2){
+
+document.getElementById("gameText").innerHTML=
+"Question 3:<br>Will you stay with me forever? 💍";
+
+q=3;
+
+}else{
+
+nextPage(5);
+
+}
+
+}
+
+function wrong(){
+S
+alert("Wrong answer 😜 Try again");
+
+}
+
+</script>
+
+</body>
+</html>
